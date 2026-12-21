@@ -1,5 +1,5 @@
 import { Mail, Phone } from 'lucide-react'
-import { GithubIcon } from './SocialIcons'
+import { GithubIcon, LinkedinIcon } from './SocialIcons'
 import { NAV_LINKS, PROFILE } from '../data/portfolioData'
 
 const CURRENT_YEAR = new Date().getFullYear()
@@ -38,6 +38,15 @@ export default function Footer() {
               className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-sky-400/20 text-slate-300 transition-colors hover:border-cyan-400/50 hover:text-cyan-300"
             >
               <GithubIcon className="h-4 w-4" />
+            </a>
+            <a
+              href={PROFILE.contact.linkedinHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-sky-400/20 text-slate-300 transition-colors hover:border-cyan-400/50 hover:text-cyan-300"
+            >
+              <LinkedinIcon className="h-4 w-4" />
             </a>
             <a
               href={PROFILE.contact.emailHref}

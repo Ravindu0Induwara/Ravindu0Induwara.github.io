@@ -140,10 +140,15 @@ export default function Contact() {
                   <span>GitHub · {PROFILE.contact.githubLabel}</span>
                 </a>
 
-                <div className="flex items-center gap-3 rounded-xl border border-sky-400/10 bg-slate-900/35 p-3.5 text-sm text-slate-300">
-                  <LinkedinIcon className="h-4 w-4 shrink-0 text-sky-400/80" />
+                <a
+                  href={PROFILE.contact.linkedinHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 rounded-xl border border-sky-400/15 bg-slate-900/50 p-3.5 text-sm text-slate-200 transition-colors hover:border-cyan-400/35 hover:text-cyan-300"
+                >
+                  <LinkedinIcon className="h-4 w-4 shrink-0 text-cyan-400" />
                   <span>LinkedIn · {PROFILE.contact.linkedinLabel}</span>
-                </div>
+                </a>
 
                 <div className="flex items-center gap-3 rounded-xl border border-sky-400/10 bg-slate-900/35 p-3.5 text-sm text-slate-300">
                   <MapPin className="h-4 w-4 shrink-0 text-sky-400/80" />

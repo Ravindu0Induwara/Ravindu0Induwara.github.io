@@ -20,8 +20,7 @@ export const PROFILE = {
     githubLabel: 'Ravindu0Induwara',
     githubHref: 'https://github.com/Ravindu0Induwara',
     linkedinLabel: 'Ravindu Induwara',
-    // Exact LinkedIn profile slug is not printed in the CV PDF; update once confirmed.
-    linkedinHref: null,
+    linkedinHref: 'https://www.linkedin.com/in/ravindu-induwara-68a78529b',
   },
   images: {
     heroPortrait: '/images/kgr-nishshanka-hero-portrait.jpg',

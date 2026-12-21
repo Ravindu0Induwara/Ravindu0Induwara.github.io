@@ -137,13 +137,15 @@ export default function Hero() {
                 <MessageCircle className="h-4 w-4" />
                 WhatsApp
               </a>
-              <span
-                title="LinkedIn name listed on CV — add custom profile URL in portfolioData.js"
-                className="inline-flex items-center gap-2 rounded-lg border border-sky-400/10 bg-slate-900/30 px-3 py-2 text-xs font-medium text-slate-400"
+              <a
+                href={PROFILE.contact.linkedinHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-sky-400/15 bg-slate-900/45 px-3 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-cyan-300"
               >
-                <LinkedinIcon className="h-4 w-4 text-sky-400/70" />
+                <LinkedinIcon className="h-4 w-4" />
                 {PROFILE.contact.linkedinLabel}
-              </span>
+              </a>
             </motion.div>
           </div>
 
