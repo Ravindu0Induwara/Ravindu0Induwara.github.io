@@ -156,6 +156,42 @@ export const SOFT_SKILLS = [
 
 export const PROJECTS = [
   {
+    id: 'vlsm-multi-router-network',
+    title: 'Multi-Router VLSM Network Design & Services',
+    year: '2026',
+    category: 'Cisco Packet Tracer · Routing, VLSM & Network Services',
+    featured: true,
+    highlightFullWidth: true,
+    topology: 'vlsm',
+    description:
+      'Designed and implemented a multi-router, multi-switch network in Cisco Packet Tracer focusing on Variable Length Subnet Masking (VLSM), static routing across serial WAN links, network hardening, and essential enterprise services (DNS, HTTP, Email, and TFTP).',
+    contribution:
+      'Allocated IPv4 address blocks using VLSM (largest-to-smallest subnetting), configured Cisco routers and switches via Cisco IOS CLI, implemented security hardening (password policies, login blocking, SSH v2, and console/remote session timeouts), and verified DNS, HTTP web, SMTP/POP3 email, and TFTP backup services.',
+    functionalities: [
+      'Efficient IPv4 allocation across multiple LANs using VLSM (172.16.0.0/24 – 172.16.4.248/30)',
+      'Inter-router connectivity via static routing over serial WAN links',
+      'Configured & tested DNS, HTTP Web Server, Email (SMTP/POP3), and TFTP backup servers',
+      'Device hardening with enable secret, MOTD banner, login block-for, SSH v2 (RSA 2048), and exec timeouts',
+    ],
+    technologies: [
+      'Cisco Packet Tracer',
+      'Cisco IOS',
+      'VLSM',
+      'IPv4 Subnetting',
+      'Static Routing',
+      'Serial WAN',
+      'DNS',
+      'HTTP',
+      'SMTP / POP3',
+      'TFTP',
+      'SSH v2',
+    ],
+    linkLabel: 'LinkedIn Post',
+    linkType: 'linkedin',
+    linkHref:
+      'https://www.linkedin.com/posts/ravindu-induwara-68a78529b_cisco-ciscopackettracer-ccna-activity-7540350832412839936-_0jb',
+  },
+  {
     id: 'enterprise-network',
     title: 'Enterprise Network Design and Configuration',
     year: '2026',
