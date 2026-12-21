@@ -17,6 +17,7 @@ export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState(null)
+  const [gmailUrl, setGmailUrl] = useState('')
   const [copiedEmail, setCopiedEmail] = useState(false)
 
   const validate = () => {
@@ -43,10 +44,13 @@ export default function Contact() {
     const mailBody = encodeURIComponent(
       `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`
     )
-    window.location.href = `mailto:${PROFILE.contact.email}?subject=${mailSubject}&body=${mailBody}`
-    setStatus(
-      'Your default email client has been prepared with this message. No backend mail server is connected yet, so please press Send in your email app (or email induvararavindu@gmail.com directly).'
-    )
+    const composeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+      PROFILE.contact.email
+    )}&su=${mailSubject}&body=${mailBody}`
+
+    setGmailUrl(composeUrl)
+    window.open(composeUrl, '_blank', 'noopener,noreferrer')
+    setStatus('Gmail has been opened with your message pre-filled. Please review and click Send in Gmail.')
   }
 
   const handleCopyEmail = async () => {
@@ -173,7 +177,7 @@ export default function Contact() {
             >
               <h3 className="font-display text-lg font-bold text-white">Send a Message</h3>
               <p className="mt-1 text-xs text-slate-400">
-                Submitting validates your message and opens your email client pre-filled to{' '}
+                Submitting validates your message and opens Gmail pre-filled to{' '}
                 <span className="text-sky-300">{PROFILE.contact.email}</span>.
               </p>
 
@@ -252,7 +256,29 @@ export default function Contact() {
                   role="status"
                   className="mt-4 rounded-xl border border-cyan-400/25 bg-cyan-400/10 px-4 py-3 text-xs leading-relaxed text-cyan-200"
                 >
-                  {status}
+                  <p>{status}</p>
+                  <div className="mt-2 flex flex-wrap gap-3">
+                    {gmailUrl && (
+                      <a
+                        href={gmailUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-cyan-300 underline underline-offset-2 hover:text-white"
+                      >
+                        Open Gmail Compose
+                      </a>
+                    )}
+                    <a
+                      href={`mailto:${PROFILE.contact.email}?subject=${encodeURIComponent(
+                        `[Portfolio Inquiry] ${form.subject.trim()}`
+                      )}&body=${encodeURIComponent(
+                        `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`
+                      )}`}
+                      className="text-slate-300 underline underline-offset-2 hover:text-white"
+                    >
+                      Use default mail app instead
+                    </a>
+                  </div>
                 </div>
               )}
             </form>
