@@ -162,6 +162,9 @@ export const PROJECTS = [
     category: 'Cisco Packet Tracer · Routing, VLSM & Network Services',
     featured: true,
     highlightFullWidth: true,
+    image: '/images/kgr-nishshanka-vlsm-packet-tracer.png',
+    imageAlt:
+      'Cisco Packet Tracer multi-router VLSM network topology by Ravindu Induwara (K.G.R.I. Nishshanka) showing serial WAN links, VLSM subnets, DNS/Email and Web/DHCP servers, and successful ICMP PDU tests',
     topology: 'vlsm',
     description:
       'Designed and implemented a multi-router, multi-switch network in Cisco Packet Tracer focusing on Variable Length Subnet Masking (VLSM), static routing across serial WAN links, network hardening, and essential enterprise services (DNS, HTTP, Email, and TFTP).',

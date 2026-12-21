@@ -40,7 +40,28 @@ export default function Projects() {
               }`}
             >
               <div className={project.highlightFullWidth ? 'lg:col-span-5' : ''}>
-                <ProjectCardVisual type={project.topology} />
+                {project.image ? (
+                  <a
+                    href={project.image}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Click to view full-resolution topology"
+                    className="group relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-sky-400/20 bg-white"
+                  >
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt}
+                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                      loading="eager"
+                    />
+                    <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-md border border-cyan-400/35 bg-[#050b18]/85 px-2.5 py-1 font-mono text-[10px] font-medium text-cyan-200 backdrop-blur-sm transition-colors group-hover:border-cyan-300 group-hover:text-white">
+                      View Full Topology
+                      <ArrowUpRight className="h-3 w-3" />
+                    </span>
+                  </a>
+                ) : (
+                  <ProjectCardVisual type={project.topology} />
+                )}
               </div>
 
               <div className={project.highlightFullWidth ? 'flex flex-col lg:col-span-7' : 'flex flex-1 flex-col'}>
