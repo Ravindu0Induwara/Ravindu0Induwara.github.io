@@ -1,0 +1,295 @@
+export const PROFILE = {
+  displayName: 'Ravindu Induwara',
+  fullName: 'K.G.R.I. Nishshanka',
+  cvName: 'Ravindu Induwara',
+  headline: 'Network Technology Undergraduate',
+  institution: 'University of Sri Jayewardenepura',
+  degree: 'BICT (Hons)',
+  location: 'Kegalle, Sri Lanka',
+  summary:
+    'Motivated and detail-oriented BICT (Hons) undergraduate at the University of Sri Jayewardenepura, specializing in Network Technology with a solid grounding in computer networking, emerging technologies, and digital infrastructure. Possesses hands-on technical skills in network design, enterprise routing, switching protocols, network security, and infrastructure troubleshooting, complemented by ongoing CCNA preparation.',
+  extendedBio:
+    'A methodical problem-solver and collaborative team player, eager to apply practical engineering skills, embrace emerging technological challenges, and contribute effectively to IT operations and networking projects.',
+  contact: {
+    phoneDisplay: '+94 769260275',
+    phoneHref: 'tel:+94769260275',
+    whatsappDisplay: '0769260275',
+    whatsappHref: 'https://wa.me/94769260275',
+    email: 'induvararavindu@gmail.com',
+    emailHref: 'mailto:induvararavindu@gmail.com',
+    githubLabel: 'Ravindu0Induwara',
+    githubHref: 'https://github.com/Ravindu0Induwara',
+    linkedinLabel: 'Ravindu Induwara',
+    // Exact LinkedIn profile slug is not printed in the CV PDF; update once confirmed.
+    linkedinHref: null,
+  },
+  images: {
+    heroPortrait: '/images/kgr-nishshanka-hero-portrait.jpg',
+    aboutPortrait: '/images/kgr-nishshanka-about-portrait.jpg',
+    lumosensePhoto: '/images/kgr-nishshanka-lumosense-iot.jpg',
+  },
+  cv: {
+    href: '/cv/Ravindu-Induwara-CV.pdf',
+    fileName: 'Ravindu-Induwara-CV.pdf',
+    pages: '2 Pages',
+    format: 'PDF Document',
+    size: '497 KB',
+    highlights: [
+      'BICT (Hons) in Network Technology · USJ',
+      'CCNA 200-301 (In Progress)',
+      'Enterprise Networking & Web/IoT Projects',
+      'Academic Referees Included',
+    ],
+  },
+}
+
+export const NAV_LINKS = [
+  { id: 'about', label: 'About' },
+  { id: 'education', label: 'Education' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'certifications', label: 'Certifications' },
+  { id: 'contact', label: 'Contact' },
+]
+
+export const FOCUS_HIGHLIGHTS = [
+  { label: 'Specialization', value: 'Network Technology' },
+  { label: 'Certification Track', value: 'CCNA 200-301 (In Progress)' },
+  { label: 'A/L District Rank', value: 'Rank 10 · Kegalle (2022)' },
+  { label: 'Base Location', value: 'Kegalle, Sri Lanka' },
+]
+
+export const EDUCATION = [
+  {
+    id: 'bict',
+    period: '2024 – Present',
+    degree: 'Bachelor of Information and Communication Technology (BICT Hons)',
+    institution: 'University of Sri Jayewardenepura',
+    specialization: 'Specialized in Network Technology',
+    highlights: [
+      'Advanced Networking & Distributed Networks',
+      'Computer Security & Network Security',
+      'Advanced Database Systems',
+      'Service Oriented Architecture & Web Services',
+      'Software Quality Assurance',
+      'System Administration',
+    ],
+  },
+  {
+    id: 'al',
+    period: '2022',
+    degree: 'G.C.E. Advanced Level Examination',
+    institution: 'Kegalle District, Sri Lanka',
+    specialization: 'Academic Merit',
+    metrics: [
+      { label: 'Results', value: 'AAB' },
+      { label: 'Z-Score', value: '2.2640' },
+      { label: 'District Rank', value: '10 (Kegalle)' },
+    ],
+  },
+]
+
+export const SKILL_CATEGORIES = [
+  {
+    id: 'networking',
+    title: 'Networking Technologies & Infrastructure',
+    icon: 'network',
+    description: 'Core enterprise routing, Layer 2/3 switching, addressing, and perimeter security.',
+    skills: [
+      'Network Design & Troubleshooting',
+      'Network Security',
+      'IPv4 / IPv6 Addressing & Subnetting',
+      'LAN / WAN / WLAN',
+      'OSPF',
+      'RIP',
+      'Static Routing',
+      'Inter-VLAN Routing',
+      'VTP',
+      'STP / RSTP',
+      'EtherChannel / LACP',
+      'Cisco Router & Switch Config',
+      'DHCP',
+      'NAT / PAT',
+      'ACLs',
+      'SSH',
+    ],
+  },
+  {
+    id: 'programming',
+    title: 'Programming Languages',
+    icon: 'code',
+    description: 'Languages used across coursework, scripting, systems, and web engineering.',
+    skills: ['Java', 'Python', 'JavaScript', 'C', 'PHP'],
+  },
+  {
+    id: 'web',
+    title: 'Web Technologies',
+    icon: 'globe',
+    description: 'Building standards-compliant interfaces and service-oriented backend APIs.',
+    skills: ['HTML5', 'CSS3', 'REST APIs', 'Web Services'],
+  },
+  {
+    id: 'databases',
+    title: 'Database Technologies',
+    icon: 'database',
+    description: 'Structured data modeling, querying, and relational database systems.',
+    skills: ['SQL', 'Relational Database Management Systems (RDBMS)'],
+  },
+  {
+    id: 'tools',
+    title: 'Tools & Platforms',
+    icon: 'terminal',
+    description: 'Simulation, version control, operating systems, and infrastructure administration.',
+    skills: ['Cisco Packet Tracer', 'Git', 'GitHub', 'Linux', 'System Administration'],
+  },
+]
+
+export const SOFT_SKILLS = [
+  'Teamwork & Collaboration',
+  'Communication',
+  'Time Management',
+  'Leadership',
+  'Problem-Solving',
+  'Critical Thinking',
+  'Quick Learning',
+  'Adaptability',
+]
+
+export const PROJECTS = [
+  {
+    id: 'enterprise-network',
+    title: 'Enterprise Network Design and Configuration',
+    year: '2026',
+    category: 'Cisco Packet Tracer Network Simulation',
+    featured: true,
+    topology: 'enterprise',
+    description:
+      'Designed and simulated a multi-branch enterprise network architecture providing secure, reliable, and scalable communication across various corporate departments and branches.',
+    contribution:
+      'Designed the complete network topology, developed hierarchical IPv4 addressing schemes, configured core routers and access switches, and validated end-to-end security policies.',
+    functionalities: [
+      'Dynamic path selection via OSPF routing',
+      'Departmental traffic segregation using 802.1Q VLANs',
+      'Secure internet breakout via NAT/PAT overload',
+      'Traffic filtering using standard and extended ACLs',
+    ],
+    technologies: [
+      'Cisco Packet Tracer',
+      'Cisco IOS',
+      'Routers (2911)',
+      'Catalyst Switches (2960)',
+      'OSPF',
+      'VLANs',
+      'Inter-VLAN Routing',
+      'NAT/PAT',
+      'ACLs',
+      'DHCP',
+    ],
+    linkLabel: 'GitHub · Lab Work',
+    linkHref: 'https://github.com/Ravindu0Induwara',
+  },
+  {
+    id: 'etherchannel-lacp',
+    title: 'EtherChannel & LACP High-Availability Network Lab',
+    year: '2026',
+    category: 'Switching & Link Aggregation Topology',
+    featured: true,
+    topology: 'etherchannel',
+    description:
+      'Implemented a high-availability multi-switch network infrastructure to aggregate bandwidth, eliminate single points of failure, and provide Layer 2 redundancy.',
+    contribution:
+      'Configured switch port bundling, prioritized Spanning Tree root bridges, and conducted fault-tolerance and dynamic failover tests.',
+    functionalities: [
+      'Multi-link bundling via dynamic Link Aggregation Control Protocol (LACP)',
+      'Load distribution across aggregated links',
+      'Rapid loop-free convergence using Spanning Tree Protocol',
+    ],
+    technologies: [
+      'Cisco Packet Tracer',
+      'Cisco Catalyst Switches',
+      'LACP (IEEE 802.3ad)',
+      'EtherChannel',
+      'STP / Rapid-PVST+',
+    ],
+    linkLabel: 'GitHub · EtherChannel-LACP-Network',
+    linkHref: 'https://github.com/Ravindu0Induwara/EtherChannel-LACP-Network',
+  },
+  {
+    id: 'smart-lost-found',
+    title: 'Smart Lost and Found Management System',
+    year: '2025',
+    category: 'Full-Stack Web Application · Live Web Platform',
+    featured: false,
+    topology: 'webapp',
+    description:
+      'Contributed to the development of a web-based platform for managing lost and found items, supporting item posts and communication between users.',
+    contribution:
+      'Collaborated on full-stack web features including item reporting workflows, user authentication, interactive mapping, and real-time user communication.',
+    technologies: [
+      'React.js',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Socket.IO',
+      'JWT',
+      'Leaflet',
+      'OpenStreetMap',
+    ],
+    linkLabel: null,
+    linkHref: null,
+  },
+  {
+    id: 'lumosense',
+    title: 'LumoSense – Smart Study Lamp',
+    year: '2025',
+    category: 'University IoT Project · Digital Control System',
+    featured: false,
+    image: '/images/kgr-nishshanka-lumosense-iot.jpg',
+    imageAlt:
+      'K.G.R.I.Nishshanka presenting the LumoSense Smart Study Lamp IoT prototype and poster at the University of Sri Jayewardenepura',
+    description:
+      'Worked on a university IoT project at the University of Sri Jayewardenepura involving embedded programming and sensor integration, collaborating with team members to develop a closed-loop smart study lamp.',
+    contribution:
+      'Collaborated with team members on embedded microcontroller integration combining ambient light detection, posture monitoring, and automatic presence sensing.',
+    technologies: ['ESP32 / Arduino', 'Embedded Programming', 'Sensor Integration', 'IoT'],
+    linkLabel: null,
+    linkHref: null,
+  },
+]
+
+export const CERTIFICATIONS = [
+  {
+    id: 'ccna',
+    title: 'Cisco Certified Network Associate (CCNA 200-301)',
+    issuer: 'Cisco Networking Academy',
+    status: 'In Progress',
+    description:
+      'Undergoing training in network fundamentals, IP connectivity, IP services, network security fundamentals, and automation/programmability.',
+    domains: [
+      'Network Fundamentals',
+      'IP Connectivity',
+      'IP Services',
+      'Network Security Fundamentals',
+      'Automation & Programmability',
+    ],
+  },
+]
+
+export const REFEREES = [
+  {
+    name: 'Ms. K. K. Upeksha Madhu Hansani',
+    role: 'Lecturer',
+    department: 'Department of Information and Communication Technology',
+    organization: 'Faculty of Technology, University of Sri Jayewardenepura',
+    emails: ['upekshahansani@sjp.ac.lk'],
+    phones: ['+94 11 280 2010'],
+  },
+  {
+    name: 'Mr. H. A. Yasiru Nirmala Herath',
+    role: 'Cisco Academy Contact & Secretary',
+    department: 'Cisco Networking Academy Council (SL)',
+    organization: 'Lecturer / Senior Network Instructor',
+    emails: ['yasirunirmala@gmail.com', 'ynherath@gmail.com'],
+    phones: ['+94 71 800 0849', '+94 74 380 5672'],
+  },
+]

@@ -1,0 +1,21 @@
+{
+  "name": "Ravindu Induwara — K.G.R.I. Nishshanka",
+  "short_name": "Ravindu Induwara",
+  "description": "Official personal portfolio website of Ravindu Induwara (K.G.R.I. Nishshanka), Network Technology undergraduate at the University of Sri Jayewardenepura.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050b18",
+  "theme_color": "#050b18",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/images/kgr-nishshanka-hero-portrait.jpg",
+      "sizes": "1214x1295",
+      "type": "image/jpeg"
+    }
+  ]
+}

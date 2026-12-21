@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <!-- Run `npm run set-domain -- https://your-domain.com` after deployment -->
+  <url>
+    <loc>https://ravindu0induwara.github.io/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://ravindu0induwara.github.io/images/kgr-nishshanka-hero-portrait.jpg</image:loc>
+      <image:title>Ravindu Induwara (K.G.R.I. Nishshanka) — Network Technology Undergraduate</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ravindu0induwara.github.io/images/kgr-nishshanka-about-portrait.jpg</image:loc>
+      <image:title>Ravindu Induwara — K.G.R.I. Nishshanka Studio Portrait</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ravindu0induwara.github.io/images/kgr-nishshanka-lumosense-iot.jpg</image:loc>
+      <image:title>Ravindu Induwara presenting LumoSense Smart Study Lamp at University of Sri Jayewardenepura</image:title>
+    </image:image>
+  </url>
+</urlset>
