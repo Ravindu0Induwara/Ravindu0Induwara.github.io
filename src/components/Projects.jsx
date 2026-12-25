@@ -184,9 +184,6 @@ export default function Projects() {
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Projects
           </h2>
-          <p className="mt-2 text-sm text-slate-400">
-            Concise project summaries below — click <span className="text-cyan-300">View More Details</span> on any card to inspect full technical implementation.
-          </p>
         </motion.div>
 
         <div className="grid gap-6 lg:grid-cols-2">

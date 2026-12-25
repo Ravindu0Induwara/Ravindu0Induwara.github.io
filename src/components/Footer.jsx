@@ -11,7 +11,6 @@ export default function Footer() {
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <div className="text-center md:text-left">
             <p className="font-display text-base font-bold text-white">{PROFILE.displayName}</p>
-            <p className="mt-0.5 font-mono text-[11px] text-slate-400">{PROFILE.fullName}</p>
             <p className="mt-1 text-xs text-slate-400">
               {PROFILE.headline} · {PROFILE.institution}
             </p>
@@ -66,7 +65,7 @@ export default function Footer() {
         </div>
 
         <p className="mt-8 text-center text-xs text-slate-500">
-          © {CURRENT_YEAR} {PROFILE.displayName} ({PROFILE.fullName}). All rights reserved.
+          © {CURRENT_YEAR} {PROFILE.displayName}. All rights reserved.
         </p>
       </div>
     </footer>

@@ -10,17 +10,21 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import BackToTop from './components/BackToTop'
 import NetworkCanvas from './components/NetworkCanvas'
+import ScrollProgress from './components/ScrollProgress'
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-x-clip bg-[#050b18] text-slate-100">
-        {/* Global interactive networking animation across the entire website */}
-        <div aria-hidden="true" className="tech-grid pointer-events-none fixed inset-0 z-0 opacity-65" />
+        {/* Top scroll progress indicator */}
+        <ScrollProgress />
+
+        {/* Seamless full-site background (no section color cuts) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_0%,rgba(14,165,233,0.12),transparent_65%)]"
+          className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_80%_55%_at_50%_-10%,rgba(14,165,233,0.14),transparent_70%),radial-gradient(circle_at_85%_22%,rgba(99,102,241,0.08),transparent_45%),radial-gradient(circle_at_15%_75%,rgba(20,184,166,0.06),transparent_45%)]"
         />
+        <div aria-hidden="true" className="tech-grid pointer-events-none fixed inset-0 z-0 opacity-65" />
         <NetworkCanvas />
 
         <a

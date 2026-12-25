@@ -48,7 +48,7 @@ export default function Navbar() {
           href="#top"
           onClick={() => setMenuOpen(false)}
           className="group flex items-center gap-2.5 focus:outline-none"
-          aria-label="Ravindu Induwara (K.G.R.I.Nishshanka) Home"
+          aria-label="Ravindu Induwara Home"
         >
           <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-cyan-400/50 bg-slate-900 shadow-[0_0_12px_rgba(34,211,238,0.28)] transition-all group-hover:border-cyan-300 group-hover:shadow-[0_0_16px_rgba(34,211,238,0.45)]">
             <img

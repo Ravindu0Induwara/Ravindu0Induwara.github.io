@@ -33,7 +33,7 @@ export default function About() {
             <div className="aspect-square overflow-hidden rounded-xl bg-slate-900">
               <img
                 src={PROFILE.images.aboutPortrait}
-                alt="Ravindu Induwara (K.G.R.I. Nishshanka) studio portrait"
+                alt="Ravindu Induwara studio portrait"
                 className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
                 loading="lazy"
               />
@@ -43,7 +43,7 @@ export default function About() {
                 {PROFILE.displayName}
               </p>
               <p className="mt-0.5 text-xs text-slate-400">
-                {PROFILE.fullName} · {PROFILE.location}
+                {PROFILE.location}
               </p>
             </div>
           </InteractiveCard>

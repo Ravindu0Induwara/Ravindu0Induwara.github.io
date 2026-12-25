@@ -24,11 +24,7 @@
 
   body {
     overflow-x: hidden;
-    background:
-      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(14, 165, 233, 0.15), transparent 70%),
-      radial-gradient(circle at 86% 22%, rgba(99, 102, 241, 0.09), transparent 45%),
-      radial-gradient(circle at 12% 72%, rgba(20, 184, 166, 0.07), transparent 45%),
-      #050b18;
+    background-color: #050b18;
   }
 
   h1, h2, h3, h4 {
@@ -39,38 +35,63 @@
 /* Subtle engineering grid background */
 .tech-grid {
   background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
-/* Restrained glass surface with clear visual separation */
+/* GPU-friendly dark glass surface (no expensive per-frame backdrop-blur over fixed canvas) */
 .glass-panel {
-  background: linear-gradient(180deg, rgba(13, 27, 56, 0.86) 0%, rgba(8, 18, 38, 0.82) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(56, 189, 248, 0.22);
-  box-shadow: 0 8px 32px -12px rgba(2, 6, 23, 0.65);
+  background: linear-gradient(180deg, rgba(12, 25, 52, 0.92) 0%, rgba(7, 16, 34, 0.9) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  box-shadow:
+    0 10px 30px -12px rgba(2, 6, 23, 0.72),
+    inset 0 1px 0 rgba(125, 211, 252, 0.08);
 }
 
 .glass-panel-hover {
-  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .glass-panel-hover:hover {
-  border-color: rgba(34, 211, 238, 0.38);
-  box-shadow: 0 12px 40px -16px rgba(34, 211, 238, 0.22);
+  border-color: rgba(34, 211, 238, 0.42);
+  box-shadow:
+    0 16px 40px -14px rgba(34, 211, 238, 0.2),
+    inset 0 1px 0 rgba(125, 211, 252, 0.16);
+}
+
+/* Cursor spotlight driven by CSS variables (zero React re-renders on mousemove) */
+.interactive-card {
+  --mx: 50%;
+  --my: 50%;
+  --spot-color: rgba(34, 211, 238, 0.15);
+  --spot-secondary: rgba(129, 140, 248, 0.07);
+}
+
+.interactive-card-glow {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    var(--spot-color),
+    var(--spot-secondary) 45%,
+    transparent 72%
+  );
+}
+
+.interactive-card:hover .interactive-card-glow {
+  opacity: 1;
 }
 
 /* Subtle glowing accent border for hero portrait */
 .portrait-ring {
   box-shadow:
-    0 0 0 1px rgba(56, 189, 248, 0.3),
+    0 0 0 1px rgba(56, 189, 248, 0.32),
     0 0 42px -10px rgba(34, 211, 238, 0.38),
     inset 0 0 24px rgba(56, 189, 248, 0.08);
 }
 
-/* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -82,7 +103,6 @@
   }
 }
 
-/* Clean dark scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }

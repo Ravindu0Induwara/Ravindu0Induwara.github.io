@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { motion } from 'framer-motion'
 
 export default function InteractiveCard({
@@ -9,8 +9,6 @@ export default function InteractiveCard({
   accent = 'cyan',
 }) {
   const cardRef = useRef(null)
-  const [cursor, setCursor] = useState({ x: 0, y: 0, active: false })
-  const [rotate, setRotate] = useState({ x: 0, y: 0 })
 
   const handleMouseMove = (e) => {
     const el = cardRef.current
@@ -18,58 +16,53 @@ export default function InteractiveCard({
     const rect = el.getBoundingClientRect()
     const x = e.clientX - rect.left
     const y = e.clientY - rect.top
-
-    setCursor({ x, y, active: true })
+    el.style.setProperty('--mx', `${x}px`)
+    el.style.setProperty('--my', `${y}px`)
 
     if (tilt) {
-      const rx = ((y / rect.height) - 0.5) * -4.5
-      const ry = ((x / rect.width) - 0.5) * 4.5
-      setRotate({ x: rx, y: ry })
+      const rx = ((y / rect.height) - 0.5) * -4
+      const ry = ((x / rect.width) - 0.5) * 4
+      el.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`
     }
   }
 
   const handleMouseLeave = () => {
-    setCursor((prev) => ({ ...prev, active: false }))
-    setRotate({ x: 0, y: 0 })
+    const el = cardRef.current
+    if (!el) return
+    if (tilt) {
+      el.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)'
+    }
   }
 
-  const spotlightGradient =
+  const accentVars =
     accent === 'indigo'
-      ? `radial-gradient(380px circle at ${cursor.x}px ${cursor.y}px, rgba(129, 140, 248, 0.16), rgba(34, 211, 238, 0.08) 45%, transparent 72%)`
+      ? {
+          '--spot-color': 'rgba(129, 140, 248, 0.16)',
+          '--spot-secondary': 'rgba(34, 211, 238, 0.07)',
+        }
       : accent === 'emerald'
-        ? `radial-gradient(380px circle at ${cursor.x}px ${cursor.y}px, rgba(52, 211, 153, 0.14), rgba(56, 189, 248, 0.08) 45%, transparent 72%)`
-        : `radial-gradient(400px circle at ${cursor.x}px ${cursor.y}px, rgba(34, 211, 238, 0.16), rgba(129, 140, 248, 0.08) 45%, transparent 72%)`
+        ? {
+            '--spot-color': 'rgba(52, 211, 153, 0.14)',
+            '--spot-secondary': 'rgba(56, 189, 248, 0.07)',
+          }
+        : {
+            '--spot-color': 'rgba(34, 211, 238, 0.16)',
+            '--spot-secondary': 'rgba(129, 140, 248, 0.07)',
+          }
 
   return (
     <motion.article
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      initial={{ opacity: 0, y: 22 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.45, delay }}
-      animate={
-        tilt
-          ? {
-              rotateX: rotate.x,
-              rotateY: rotate.y,
-              y: cursor.active ? -3 : 0,
-            }
-          : { y: cursor.active ? -3 : 0 }
-      }
-      style={{ transformPerspective: 1000 }}
-      className={`glass-panel glass-panel-hover relative overflow-hidden ${className}`}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.42, delay, ease: [0.22, 1, 0.36, 1] }}
+      style={accentVars}
+      className={`glass-panel glass-panel-hover interactive-card relative overflow-hidden ${className}`}
     >
-      {/* Interactive mouse-following spotlight */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-        style={{
-          opacity: cursor.active ? 1 : 0,
-          background: spotlightGradient,
-        }}
-      />
+      <div aria-hidden="true" className="interactive-card-glow pointer-events-none absolute inset-0" />
       <div className="relative z-10 h-full">{children}</div>
     </motion.article>
   )
