@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Update this URL with your live custom domain after deployment
-Sitemap: https://www.ravinduinduwara.me/sitemap.xml
+Sitemap: https://ravinduinduwara.me/sitemap.xml
