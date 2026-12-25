@@ -15,7 +15,7 @@ if (!/^https?:\/\/[^/\s]+$/i.test(normalized)) {
   process.exit(1)
 }
 
-const placeholderPattern = /https:\/\/kgr-nishshanka\.example\.com/g
+const placeholderPattern = /https:\/\/(?:kgr-nishshanka\.example\.com|ravindu0induwara\.github\.io)/g
 const today = new Date().toISOString().slice(0, 10)
 const targets = ['index.html', 'public/robots.txt', 'public/sitemap.xml']
 
