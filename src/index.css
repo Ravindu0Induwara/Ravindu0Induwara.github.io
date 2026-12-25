@@ -43,12 +43,13 @@
   background-size: 48px 48px;
 }
 
-/* Restrained glass surface */
+/* Restrained glass surface with clear visual separation */
 .glass-panel {
-  background: linear-gradient(180deg, rgba(12, 25, 51, 0.72) 0%, rgba(8, 18, 38, 0.68) 100%);
+  background: linear-gradient(180deg, rgba(13, 27, 56, 0.86) 0%, rgba(8, 18, 38, 0.82) 100%);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow: 0 8px 32px -12px rgba(2, 6, 23, 0.65);
 }
 
 .glass-panel-hover {

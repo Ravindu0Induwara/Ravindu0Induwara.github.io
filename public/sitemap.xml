@@ -24,5 +24,13 @@
       <image:loc>https://ravinduinduwara.me/images/kgr-nishshanka-vlsm-packet-tracer.png</image:loc>
       <image:title>Cisco Packet Tracer Multi-Router VLSM Network Topology by Ravindu Induwara (K.G.R.I. Nishshanka)</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://ravinduinduwara.me/images/kgr-nishshanka-vlan-rapidpvst-etherchannel.png</image:loc>
+      <image:title>VLAN-RapidPVST-EtherChannel-Lab Topology by Ravindu Induwara</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ravinduinduwara.me/images/kgr-nishshanka-etherchannel-lacp-lab.png</image:loc>
+      <image:title>EtherChannel and LACP High-Availability Network Lab Topology by Ravindu Induwara</image:title>
+    </image:image>
   </url>
 </urlset>

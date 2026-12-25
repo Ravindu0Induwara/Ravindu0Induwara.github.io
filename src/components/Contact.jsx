@@ -8,10 +8,9 @@ import {
   MessageCircle,
   Phone,
   Send,
-  UserCheck,
 } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './SocialIcons'
-import { PROFILE, REFEREES } from '../data/portfolioData'
+import { PROFILE } from '../data/portfolioData'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
@@ -284,41 +283,6 @@ export default function Contact() {
             </form>
           </motion.div>
         </div>
-
-        {/* Academic Referees from CV */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.5 }}
-          className="mt-10"
-        >
-          <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-white">
-            <UserCheck className="h-4 w-4 text-cyan-300" />
-            <h3>Academic Referees</h3>
-          </div>
-          <div className="grid gap-5 md:grid-cols-2">
-            {REFEREES.map((ref) => (
-              <article key={ref.name} className="glass-panel rounded-2xl p-5">
-                <h4 className="font-display text-base font-bold text-white">{ref.name}</h4>
-                <p className="mt-0.5 text-xs font-medium text-sky-300">{ref.role}</p>
-                <p className="mt-1 text-xs text-slate-400">
-                  {ref.department} · {ref.organization}
-                </p>
-                <div className="mt-3 space-y-1 text-xs text-slate-300">
-                  <p>
-                    <span className="text-slate-500">Email: </span>
-                    {ref.emails.join(' / ')}
-                  </p>
-                  <p>
-                    <span className="text-slate-500">Contact: </span>
-                    {ref.phones.join(' / ')}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   )

@@ -75,76 +75,76 @@ export default function Hero() {
               complemented by ongoing Cisco CCNA (200-301) training.
             </motion.p>
 
-            {/* Primary CTAs */}
+            {/* Primary CTAs — clean 3-column grid on desktop/tablet */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.32 }}
-              className="mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start"
+              className="mx-auto mt-8 grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-3 lg:mx-0"
             >
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition-all hover:shadow-cyan-400/35"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-400 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition-all hover:shadow-cyan-400/35"
               >
                 Explore My Work
-                <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-sky-400/30 bg-slate-900/50 px-6 py-3 text-sm font-semibold text-slate-100 backdrop-blur-sm transition-colors hover:border-cyan-300/60 hover:bg-sky-950/60 hover:text-white"
-              >
-                Contact Me
+                <ArrowDownRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </a>
               <a
                 href={PROFILE.cv.href}
                 download={PROFILE.cv.fileName}
-                className="group inline-flex items-center gap-2 rounded-xl border border-cyan-400/35 bg-cyan-400/10 px-6 py-3 text-sm font-semibold text-cyan-200 backdrop-blur-sm transition-colors hover:border-cyan-300 hover:bg-cyan-400/20 hover:text-white"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-400/10 px-5 py-3 text-sm font-semibold text-cyan-200 backdrop-blur-sm transition-colors hover:border-cyan-300 hover:bg-cyan-400/20 hover:text-white"
               >
-                <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+                <Download className="h-4 w-4 shrink-0 transition-transform group-hover:translate-y-0.5" />
                 Download CV
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-sky-400/30 bg-slate-900/60 px-5 py-3 text-sm font-semibold text-slate-100 backdrop-blur-sm transition-colors hover:border-cyan-300/60 hover:bg-sky-950/60 hover:text-white"
+              >
+                Contact Me
               </a>
             </motion.div>
 
-            {/* Social / profile links */}
+            {/* Social / profile links — organized 4-tile bar */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.4 }}
-              className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+              className="mx-auto mt-5 grid max-w-xl grid-cols-2 gap-2.5 sm:grid-cols-4 lg:mx-0"
             >
               <a
                 href={PROFILE.contact.githubHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-sky-400/15 bg-slate-900/45 px-3 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-cyan-300"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-sky-400/20 bg-slate-900/65 px-3 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-300"
               >
-                <GithubIcon className="h-4 w-4" />
-                {PROFILE.contact.githubLabel}
-              </a>
-              <a
-                href={PROFILE.contact.emailHref}
-                className="inline-flex items-center gap-2 rounded-lg border border-sky-400/15 bg-slate-900/45 px-3 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-cyan-300"
-              >
-                <Mail className="h-4 w-4" />
-                {PROFILE.contact.email}
-              </a>
-              <a
-                href={PROFILE.contact.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-sky-400/15 bg-slate-900/45 px-3 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-cyan-300"
-              >
-                <MessageCircle className="h-4 w-4" />
-                WhatsApp
+                <GithubIcon className="h-4 w-4 shrink-0 text-cyan-300" />
+                <span>GitHub</span>
               </a>
               <a
                 href={PROFILE.contact.linkedinHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-sky-400/15 bg-slate-900/45 px-3 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-cyan-300"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-sky-400/20 bg-slate-900/65 px-3 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-300"
               >
-                <LinkedinIcon className="h-4 w-4" />
-                {PROFILE.contact.linkedinLabel}
+                <LinkedinIcon className="h-4 w-4 shrink-0 text-cyan-300" />
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href={PROFILE.contact.emailHref}
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-sky-400/20 bg-slate-900/65 px-3 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-300"
+              >
+                <Mail className="h-4 w-4 shrink-0 text-cyan-300" />
+                <span>Email</span>
+              </a>
+              <a
+                href={PROFILE.contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-sky-400/20 bg-slate-900/65 px-3 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-300"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0 text-cyan-300" />
+                <span>WhatsApp</span>
               </a>
             </motion.div>
           </div>

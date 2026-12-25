@@ -196,35 +196,35 @@ export const PROJECTS = [
   },
   {
     id: 'enterprise-network',
-    title: 'Enterprise Network Design and Configuration',
+    title: 'VLAN-RapidPVST-EtherChannel-Lab',
     year: '2026',
     category: 'Cisco Packet Tracer Network Simulation',
     featured: true,
+    image: '/images/kgr-nishshanka-vlan-rapidpvst-etherchannel.png',
+    imageAlt:
+      'Cisco Packet Tracer VLAN-RapidPVST-EtherChannel-Lab topology by Ravindu Induwara showing Multilayer Switch, VLAN 10/20/30, Port-Channels 1-4, and successful ICMP PDU tests',
     topology: 'enterprise',
     description:
-      'Designed and simulated a multi-branch enterprise network architecture providing secure, reliable, and scalable communication across various corporate departments and branches.',
+      'Designed and simulated a switched campus network architecture in Cisco Packet Tracer featuring segmented VLANs, Multilayer Switching, Rapid-PVST+ spanning tree optimization, and EtherChannel port bundling.',
     contribution:
-      'Designed the complete network topology, developed hierarchical IPv4 addressing schemes, configured core routers and access switches, and validated end-to-end security policies.',
+      'Designed the switched topology, configured VLAN 10/20/30 segmentation, bundled redundant links into Port-Channels (pChannel 1–4), prioritized Rapid-PVST+ root bridging, and validated end-to-end ICMP connectivity.',
     functionalities: [
-      'Dynamic path selection via OSPF routing',
-      'Departmental traffic segregation using 802.1Q VLANs',
-      'Secure internet breakout via NAT/PAT overload',
-      'Traffic filtering using standard and extended ACLs',
+      'Departmental traffic segregation across VLAN 10, VLAN 20, and VLAN 30',
+      'Inter-VLAN communication via Multilayer Switch routing',
+      'Link aggregation across switches using EtherChannel (pChannel 1–4)',
+      'Rapid loop-free convergence with Rapid-PVST+',
     ],
     technologies: [
       'Cisco Packet Tracer',
       'Cisco IOS',
-      'Routers (2911)',
-      'Catalyst Switches (2960)',
-      'OSPF',
-      'VLANs',
-      'Inter-VLAN Routing',
-      'NAT/PAT',
-      'ACLs',
-      'DHCP',
+      'Multilayer Switch',
+      'VLANs (10, 20, 30)',
+      'Rapid-PVST+',
+      'EtherChannel',
+      'Trunking (802.1Q)',
     ],
-    linkLabel: 'GitHub · Lab Work',
-    linkHref: 'https://github.com/Ravindu0Induwara',
+    linkLabel: 'GitHub · VLAN-RapidPVST-EtherChannel-Lab',
+    linkHref: 'https://github.com/Ravindu0Induwara/VLAN-RapidPVST-EtherChannel-Lab',
   },
   {
     id: 'etherchannel-lacp',
@@ -232,14 +232,17 @@ export const PROJECTS = [
     year: '2026',
     category: 'Switching & Link Aggregation Topology',
     featured: true,
+    image: '/images/kgr-nishshanka-etherchannel-lacp-lab.png',
+    imageAlt:
+      'Cisco Packet Tracer EtherChannel LACP High-Availability Network Lab topology by Ravindu Induwara showing 3-switch triangle LACP active port-channels, CLI config, and successful ICMP tests',
     topology: 'etherchannel',
     description:
       'Implemented a high-availability multi-switch network infrastructure to aggregate bandwidth, eliminate single points of failure, and provide Layer 2 redundancy.',
     contribution:
-      'Configured switch port bundling, prioritized Spanning Tree root bridges, and conducted fault-tolerance and dynamic failover tests.',
+      'Configured switch port bundling with LACP active mode (channel-group 1–3), prioritized Spanning Tree root bridges, and conducted fault-tolerance and dynamic failover tests.',
     functionalities: [
       'Multi-link bundling via dynamic Link Aggregation Control Protocol (LACP)',
-      'Load distribution across aggregated links',
+      'Load distribution across aggregated trunk links (Port-Channel 1–3)',
       'Rapid loop-free convergence using Spanning Tree Protocol',
     ],
     technologies: [
@@ -249,8 +252,8 @@ export const PROJECTS = [
       'EtherChannel',
       'STP / Rapid-PVST+',
     ],
-    linkLabel: 'GitHub · EtherChannel-LACP-Network',
-    linkHref: 'https://github.com/Ravindu0Induwara/EtherChannel-LACP-Network',
+    linkLabel: 'GitHub · EtherChannel-LACP-Network-Lab-',
+    linkHref: 'https://github.com/Ravindu0Induwara/EtherChannel-LACP-Network-Lab-',
   },
   {
     id: 'smart-lost-found',
