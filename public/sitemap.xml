@@ -3,7 +3,6 @@
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 >
-  <!-- Run `npm run set-domain -- https://your-domain.com` after deployment -->
   <url>
     <loc>https://ravinduinduwara.me/</loc>
     <lastmod>2026-12-25</lastmod>
@@ -11,11 +10,11 @@
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://ravinduinduwara.me/images/kgr-nishshanka-hero-portrait.jpg</image:loc>
-      <image:title>Ravindu Induwara (K.G.R.I. Nishshanka) — Network Technology Undergraduate</image:title>
+      <image:title>Ravindu Induwara (K.G.R.I. Nishshanka) - Network Technology Undergraduate</image:title>
     </image:image>
     <image:image>
       <image:loc>https://ravinduinduwara.me/images/kgr-nishshanka-about-portrait.jpg</image:loc>
-      <image:title>Ravindu Induwara — K.G.R.I. Nishshanka Studio Portrait</image:title>
+      <image:title>Ravindu Induwara - K.G.R.I. Nishshanka Studio Portrait</image:title>
     </image:image>
     <image:image>
       <image:loc>https://ravinduinduwara.me/images/kgr-nishshanka-lumosense-iot.jpg</image:loc>
