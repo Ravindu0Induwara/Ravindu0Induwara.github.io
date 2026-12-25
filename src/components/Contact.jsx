@@ -78,10 +78,6 @@ export default function Contact() {
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Contact
           </h2>
-          <p className="mt-3 max-w-2xl text-sm text-slate-300 sm:text-base">
-            Open to networking internships, collaborative IT projects, and professional
-            connections. Reach out directly via email, phone, WhatsApp, or GitHub.
-          </p>
         </motion.div>
 
         <div className="grid gap-6 lg:grid-cols-12">
