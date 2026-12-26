@@ -47,14 +47,19 @@ export default function Hero() {
               {PROFILE.displayName}
             </motion.h1>
 
-            <motion.p
+            <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.16 }}
-              className="mt-4 text-lg font-medium text-sky-300 sm:text-xl"
+              className="mt-4 flex flex-col items-center gap-1 lg:items-start"
             >
-              {PROFILE.degree} in Network Technology · {PROFILE.institution}
-            </motion.p>
+              <p className="font-display text-lg font-semibold text-sky-300 sm:text-xl">
+                {PROFILE.degree} in Network Technology
+              </p>
+              <p className="text-sm font-medium tracking-wide text-slate-400 sm:text-base">
+                {PROFILE.institution}
+              </p>
+            </motion.div>
 
             <motion.p
               initial={{ opacity: 0, y: 16 }}

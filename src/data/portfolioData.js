@@ -285,9 +285,24 @@ export const PROJECTS = [
     year: '2025',
     category: 'University IoT Project · Digital Control System',
     featured: false,
-    image: '/images/kgr-nishshanka-lumosense-iot.jpg',
-    imageAlt:
-      'K.G.R.I.Nishshanka presenting the LumoSense Smart Study Lamp IoT prototype and poster at the University of Sri Jayewardenepura',
+    images: [
+      {
+        src: '/images/ravindu-lumosense-slide-1.jpg',
+        alt: 'Ravindu Induwara presenting the LumoSense Smart Study Lamp and ambient light sensor demo',
+      },
+      {
+        src: '/images/ravindu-lumosense-slide-2.jpg',
+        alt: 'Ravindu Induwara demonstrating LumoSense mobile control and distance sensing to students',
+      },
+      {
+        src: '/images/ravindu-lumosense-slide-3.jpg',
+        alt: 'LumoSense Smart Study Lamp live hardware and app showcase at University of Sri Jayewardenepura',
+      },
+      {
+        src: '/images/ravindu-lumosense-slide-4.jpg',
+        alt: 'Team demonstration of LumoSense closed-loop Arduino smart study lamp system',
+      },
+    ],
     description:
       'Worked on a university IoT project at the University of Sri Jayewardenepura involving embedded programming and sensor integration, collaborating with team members to develop a closed-loop smart study lamp.',
     contribution:

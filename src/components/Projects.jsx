@@ -1,10 +1,110 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, CheckCircle2, ChevronDown, Layers } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Layers } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './SocialIcons'
 import { PROJECTS } from '../data/portfolioData'
 import ProjectCardVisual from './ProjectCardVisual'
 import InteractiveCard from './InteractiveCard'
+
+function ProjectSlideshow({ images }) {
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    if (paused || images.length <= 1) return undefined
+    const timer = window.setInterval(() => {
+      setIndex((prev) => (prev + 1) % images.length)
+    }, 3800)
+    return () => window.clearInterval(timer)
+  }, [paused, images.length])
+
+  const prevSlide = (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    setIndex((prev) => (prev - 1 + images.length) % images.length)
+  }
+
+  const nextSlide = (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    setIndex((prev) => (prev + 1) % images.length)
+  }
+
+  const current = images[index]
+
+  return (
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="group relative h-60 w-full overflow-hidden rounded-xl border border-sky-400/20 bg-slate-900"
+    >
+      <AnimatePresence mode="wait">
+        <motion.img
+          key={current.src}
+          src={current.src}
+          alt={current.alt}
+          initial={{ opacity: 0.25, scale: 1.02 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0.25 }}
+          transition={{ duration: 0.35 }}
+          className="h-full w-full object-cover object-center"
+          loading="lazy"
+        />
+      </AnimatePresence>
+
+      {/* Subtle bottom gradient for controls */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#050b18]/85 via-[#050b18]/30 to-transparent"
+      />
+
+      {/* Prev / Next arrows */}
+      <button
+        type="button"
+        onClick={prevSlide}
+        aria-label="Previous photo"
+        className="absolute left-2.5 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#050b18]/75 text-white opacity-85 backdrop-blur-sm transition-all hover:border-cyan-400 hover:text-cyan-300"
+      >
+        <ChevronLeft className="h-4 w-4" />
+      </button>
+      <button
+        type="button"
+        onClick={nextSlide}
+        aria-label="Next photo"
+        className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#050b18]/75 text-white opacity-85 backdrop-blur-sm transition-all hover:border-cyan-400 hover:text-cyan-300"
+      >
+        <ChevronRight className="h-4 w-4" />
+      </button>
+
+      {/* Dots + counter + full image link */}
+      <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5">
+          {images.map((img, i) => (
+            <button
+              key={img.src}
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`Show slide ${i + 1}`}
+              className={`h-1.5 rounded-full transition-all ${
+                i === index ? 'w-5 bg-cyan-300' : 'w-1.5 bg-white/45 hover:bg-white/80'
+              }`}
+            />
+          ))}
+        </div>
+
+        <a
+          href={current.src}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 rounded-md border border-cyan-400/35 bg-[#050b18]/85 px-2.5 py-1 font-mono text-[10px] font-medium text-cyan-200 backdrop-blur-sm transition-colors hover:border-cyan-300 hover:text-white"
+        >
+          View Full Image
+          <ArrowUpRight className="h-3 w-3" />
+        </a>
+      </div>
+    </div>
+  )
+}
 
 function ProjectCard({ project, idx, isFullWidth = false }) {
   const [expanded, setExpanded] = useState(false)
@@ -21,7 +121,9 @@ function ProjectCard({ project, idx, isFullWidth = false }) {
       <div className={isFullWidth ? 'grid items-center gap-7 lg:grid-cols-12' : 'flex h-full flex-col'}>
         {/* Image or visual */}
         <div className={isFullWidth ? 'lg:col-span-5' : ''}>
-          {project.image ? (
+          {project.images?.length ? (
+            <ProjectSlideshow images={project.images} />
+          ) : project.image ? (
             <a
               href={project.image}
               target="_blank"

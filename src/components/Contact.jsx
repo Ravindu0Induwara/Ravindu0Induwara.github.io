@@ -171,10 +171,6 @@ export default function Contact() {
               className="glass-panel rounded-2xl p-6 sm:p-8"
             >
               <h3 className="font-display text-lg font-bold text-white">Send a Message</h3>
-              <p className="mt-1 text-xs text-slate-400">
-                Submitting validates your message and opens Gmail pre-filled to{' '}
-                <span className="text-sky-300">{PROFILE.contact.email}</span>.
-              </p>
 
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <div>
