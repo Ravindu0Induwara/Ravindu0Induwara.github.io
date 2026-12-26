@@ -11,11 +11,14 @@ import Footer from './components/Footer'
 import BackToTop from './components/BackToTop'
 import NetworkCanvas from './components/NetworkCanvas'
 import ScrollProgress from './components/ScrollProgress'
+import Preloader from './components/Preloader'
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-x-clip bg-[#050b18] text-slate-100">
+        {/* First-visit intro curtain */}
+        <Preloader />
         {/* Top scroll progress indicator */}
         <ScrollProgress />
 

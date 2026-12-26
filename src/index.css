@@ -92,6 +92,19 @@
     inset 0 0 24px rgba(56, 189, 248, 0.08);
 }
 
+@keyframes cv-shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  45%, 100% {
+    transform: translateX(120%);
+  }
+}
+
+.cv-shimmer {
+  animation: cv-shimmer 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
