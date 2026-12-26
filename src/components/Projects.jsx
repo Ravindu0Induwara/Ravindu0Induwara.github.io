@@ -1,12 +1,42 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Layers } from 'lucide-react'
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Layers,
+  Maximize2,
+  X,
+} from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './SocialIcons'
 import { PROJECTS } from '../data/portfolioData'
 import ProjectCardVisual from './ProjectCardVisual'
 import InteractiveCard from './InteractiveCard'
 
-function ProjectSlideshow({ images }) {
+const FILTERS = [
+  { id: 'all', label: 'All Work' },
+  { id: 'networking', label: 'Networking' },
+  { id: 'web', label: 'Full-Stack' },
+  { id: 'iot', label: 'IoT & Embedded' },
+]
+
+function matchesFilter(project, filterId) {
+  if (filterId === 'all') return true
+  if (filterId === 'networking') {
+    return (
+      project.id === 'vlsm-multi-router-network' ||
+      project.id === 'enterprise-network' ||
+      project.id === 'etherchannel-lacp'
+    )
+  }
+  if (filterId === 'web') return project.id === 'smart-lost-found'
+  if (filterId === 'iot') return project.id === 'lumosense'
+  return true
+}
+
+function ProjectSlideshow({ images, onOpenLightbox }) {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
 
@@ -43,22 +73,21 @@ function ProjectSlideshow({ images }) {
           key={current.src}
           src={current.src}
           alt={current.alt}
+          onClick={() => onOpenLightbox(current)}
           initial={{ opacity: 0.25, scale: 1.02 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0.25 }}
           transition={{ duration: 0.35 }}
-          className="h-full w-full object-cover object-center"
+          className="h-full w-full cursor-zoom-in object-cover object-center"
           loading="lazy"
         />
       </AnimatePresence>
 
-      {/* Subtle bottom gradient for controls */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#050b18]/85 via-[#050b18]/30 to-transparent"
       />
 
-      {/* Prev / Next arrows */}
       <button
         type="button"
         onClick={prevSlide}
@@ -76,7 +105,6 @@ function ProjectSlideshow({ images }) {
         <ChevronRight className="h-4 w-4" />
       </button>
 
-      {/* Dots + counter + full image link */}
       <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
           {images.map((img, i) => (
@@ -92,79 +120,86 @@ function ProjectSlideshow({ images }) {
           ))}
         </div>
 
-        <a
-          href={current.src}
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          type="button"
+          onClick={() => onOpenLightbox(current)}
           className="inline-flex items-center gap-1 rounded-md border border-cyan-400/35 bg-[#050b18]/85 px-2.5 py-1 font-mono text-[10px] font-medium text-cyan-200 backdrop-blur-sm transition-colors hover:border-cyan-300 hover:text-white"
         >
-          View Full Image
-          <ArrowUpRight className="h-3 w-3" />
-        </a>
+          <Maximize2 className="h-3 w-3" />
+          Expand
+        </button>
       </div>
     </div>
   )
 }
 
-function ProjectCard({ project, idx, isFullWidth = false }) {
+function ProjectCard({ project, idx, isFullWidth = false, onOpenLightbox }) {
   const [expanded, setExpanded] = useState(false)
   const visibleTech = expanded ? project.technologies : project.technologies.slice(0, 4)
   const hiddenTechCount = Math.max(0, project.technologies.length - 4)
-  const hasExtraDetails = Boolean(project.contribution || project.functionalities?.length || hiddenTechCount > 0)
+  const hasExtraDetails = Boolean(
+    project.contribution || project.functionalities?.length || hiddenTechCount > 0
+  )
+  const indexLabel = String(idx + 1).padStart(2, '0')
 
   return (
     <InteractiveCard
-      delay={idx * 0.06}
+      delay={idx * 0.05}
       accent={isFullWidth ? 'cyan' : idx % 2 === 0 ? 'indigo' : 'emerald'}
       className={`flex flex-col rounded-2xl p-5 sm:p-6 ${isFullWidth ? 'lg:col-span-2' : ''}`}
     >
       <div className={isFullWidth ? 'grid items-center gap-7 lg:grid-cols-12' : 'flex h-full flex-col'}>
-        {/* Image or visual */}
+        {/* Media column */}
         <div className={isFullWidth ? 'lg:col-span-5' : ''}>
           {project.images?.length ? (
-            <ProjectSlideshow images={project.images} />
+            <ProjectSlideshow images={project.images} onOpenLightbox={onOpenLightbox} />
           ) : project.image ? (
-            <a
-              href={project.image}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Click to view full-resolution image"
-              className={`group relative block w-full overflow-hidden rounded-xl border border-sky-400/20 bg-slate-900 ${
-                isFullWidth ? 'aspect-[16/10]' : 'h-56'
+            <button
+              type="button"
+              onClick={() => onOpenLightbox({ src: project.image, alt: project.imageAlt })}
+              className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-xl border border-sky-400/20 bg-slate-900 text-left ${
+                isFullWidth ? 'aspect-[16/10]' : 'h-60'
               }`}
             >
               <img
                 src={project.image}
                 alt={project.imageAlt}
-                className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${
-                  project.id === 'lumosense' ? 'object-[center_28%]' : 'object-top'
-                }`}
+                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                 loading={isFullWidth ? 'eager' : 'lazy'}
               />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#050b18]/80 to-transparent"
+              />
               <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-md border border-cyan-400/35 bg-[#050b18]/85 px-2.5 py-1 font-mono text-[10px] font-medium text-cyan-200 backdrop-blur-sm transition-colors group-hover:border-cyan-300 group-hover:text-white">
-                View Full Image
-                <ArrowUpRight className="h-3 w-3" />
+                <Maximize2 className="h-3 w-3" />
+                Inspect Topology
               </span>
-            </a>
+            </button>
           ) : (
             <ProjectCardVisual type={project.topology} />
           )}
         </div>
 
-        {/* Summary & progressive details */}
+        {/* Content column */}
         <div className={isFullWidth ? 'flex flex-col lg:col-span-7' : 'flex flex-1 flex-col'}>
           <div className={`${isFullWidth ? 'mt-5 lg:mt-0' : 'mt-5'} flex flex-wrap items-center justify-between gap-2`}>
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-medium ${
-                project.featured
-                  ? 'border-cyan-400/30 bg-cyan-400/10 text-cyan-300'
-                  : 'border-indigo-400/30 bg-indigo-400/10 text-indigo-300'
-              }`}
-            >
-              <Layers className="h-3 w-3" />
-              {isFullWidth ? 'Latest · ' : project.featured ? 'Featured · ' : ''}
-              {project.year}
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-xs font-semibold text-slate-500">
+                {indexLabel}
+              </span>
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-medium ${
+                  project.featured
+                    ? 'border-cyan-400/30 bg-cyan-400/10 text-cyan-300'
+                    : 'border-indigo-400/30 bg-indigo-400/10 text-indigo-300'
+                }`}
+              >
+                <Layers className="h-3 w-3" />
+                {isFullWidth ? 'Latest · ' : project.featured ? 'Featured · ' : ''}
+                {project.year}
+              </span>
+            </div>
 
             {project.linkHref && (
               <a
@@ -191,7 +226,6 @@ function ProjectCard({ project, idx, isFullWidth = false }) {
 
           <p className="mt-3 text-sm leading-relaxed text-slate-300">{project.description}</p>
 
-          {/* Expandable details */}
           <AnimatePresence initial={false}>
             {expanded && (
               <motion.div
@@ -226,7 +260,6 @@ function ProjectCard({ project, idx, isFullWidth = false }) {
             )}
           </AnimatePresence>
 
-          {/* Tech chips + toggle */}
           <div className="mt-auto pt-5">
             <div className="flex flex-wrap items-center gap-1.5">
               {visibleTech.map((tech) => (
@@ -267,8 +300,21 @@ function ProjectCard({ project, idx, isFullWidth = false }) {
 }
 
 export default function Projects() {
-  const featured = PROJECTS.filter((p) => p.featured)
-  const others = PROJECTS.filter((p) => !p.featured)
+  const [activeFilter, setActiveFilter] = useState('all')
+  const [lightboxImage, setLightboxImage] = useState(null)
+
+  useEffect(() => {
+    if (!lightboxImage) return undefined
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxImage(null)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [lightboxImage])
+
+  const filtered = PROJECTS.filter((p) => matchesFilter(p, activeFilter))
+  const featured = filtered.filter((p) => p.featured)
+  const others = filtered.filter((p) => !p.featured)
 
   return (
     <section id="projects" className="relative py-20 sm:py-24">
@@ -278,33 +324,112 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5 }}
-          className="mb-12"
+          className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end"
         >
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
-            04 · Selected Engineering Work
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Projects
-          </h2>
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
+              04 · Selected Engineering Work
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Projects
+            </h2>
+          </div>
+
+          {/* Filter tabs */}
+          <div
+            role="tablist"
+            aria-label="Filter projects"
+            className="inline-flex flex-wrap gap-1 rounded-xl border border-sky-400/20 bg-slate-900/75 p-1"
+          >
+            {FILTERS.map((tab) => {
+              const isActive = activeFilter === tab.id
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveFilter(tab.id)}
+                  className={`relative rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                    isActive ? 'text-slate-950' : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="projects-filter-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-lg bg-gradient-to-r from-sky-400 to-cyan-300"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              )
+            })}
+          </div>
         </motion.div>
 
-        <div className="grid gap-6 lg:grid-cols-2">
-          {featured.map((project, idx) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              idx={idx}
-              isFullWidth={Boolean(project.highlightFullWidth)}
-            />
-          ))}
-        </div>
+        {featured.length > 0 && (
+          <div className="grid gap-6 lg:grid-cols-2">
+            {featured.map((project, idx) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                idx={idx}
+                isFullWidth={Boolean(project.highlightFullWidth) && activeFilter === 'all'}
+                onOpenLightbox={setLightboxImage}
+              />
+            ))}
+          </div>
+        )}
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-2">
-          {others.map((project, idx) => (
-            <ProjectCard key={project.id} project={project} idx={idx} />
-          ))}
-        </div>
+        {others.length > 0 && (
+          <div className={`${featured.length > 0 ? 'mt-6' : ''} grid gap-6 lg:grid-cols-2`}>
+            {others.map((project, idx) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                idx={featured.length + idx}
+                onOpenLightbox={setLightboxImage}
+              />
+            ))}
+          </div>
+        )}
       </div>
+
+      {/* Lightbox modal for inspecting topologies & photos */}
+      <AnimatePresence>
+        {lightboxImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setLightboxImage(null)}
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+          >
+            <motion.div
+              initial={{ scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.94, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-h-[90vh] max-w-5xl overflow-hidden rounded-2xl border border-cyan-400/30 bg-[#050b18] p-2 shadow-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => setLightboxImage(null)}
+                aria-label="Close preview"
+                className="absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#050b18]/85 text-white transition-colors hover:border-cyan-300 hover:text-cyan-300"
+              >
+                <X className="h-4 w-4" />
+              </button>
+              <img
+                src={lightboxImage.src}
+                alt={lightboxImage.alt}
+                className="max-h-[82vh] w-auto rounded-xl object-contain"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   )
 }
