@@ -66,7 +66,7 @@ function ProjectSlideshow({ images, onOpenLightbox }) {
     <div
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="group relative h-60 w-full overflow-hidden rounded-xl border border-sky-400/20 bg-slate-900"
+      className="group relative h-52 w-full overflow-hidden rounded-xl border border-sky-400/20 bg-slate-900 sm:h-60"
     >
       <AnimatePresence mode="wait">
         <motion.img
@@ -158,7 +158,7 @@ function ProjectCard({ project, idx, isFullWidth = false, onOpenLightbox }) {
               type="button"
               onClick={() => onOpenLightbox({ src: project.image, alt: project.imageAlt })}
               className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-xl border border-sky-400/20 bg-slate-900 text-left ${
-                isFullWidth ? 'aspect-[16/10]' : 'h-60'
+                isFullWidth ? 'aspect-[16/10]' : 'h-52 sm:h-60'
               }`}
             >
               <img

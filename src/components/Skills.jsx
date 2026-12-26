@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Code2, Database, Globe, Network, Sparkles, Terminal } from 'lucide-react'
+import { ChevronDown, Code2, Database, Globe, Network, Sparkles, Terminal } from 'lucide-react'
 import { SKILL_CATEGORIES, SOFT_SKILLS } from '../data/portfolioData'
 
 const ICON_MAP = {
@@ -222,7 +222,7 @@ export default function Skills() {
                         <Icon className="h-5 w-5" />
                       </span>
                       <div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <h3 className="font-display text-base font-bold text-white">
                             {cat.title}
                           </h3>
@@ -235,6 +235,13 @@ export default function Skills() {
                         <p className="text-xs text-slate-300">{cat.skills.length} skills</p>
                       </div>
                     </div>
+                    {!cat.isCenterpiece && (
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
+                          isActive ? 'rotate-180 text-cyan-300' : ''
+                        }`}
+                      />
+                    )}
                   </div>
                   {(isActive || cat.isCenterpiece) && (
                     <div className="mt-4 flex flex-wrap gap-1.5">

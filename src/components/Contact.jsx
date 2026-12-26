@@ -183,7 +183,7 @@ export default function Contact() {
                     value={form.name}
                     onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                     placeholder="Full name"
-                    className="w-full rounded-xl border border-sky-400/20 bg-slate-950/60 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                    className="w-full rounded-xl border border-sky-400/20 bg-slate-950/60 px-3.5 py-2.5 text-base text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none sm:text-sm"
                   />
                   {errors.name && <p className="mt-1 text-xs text-rose-400">{errors.name}</p>}
                 </div>
@@ -198,7 +198,7 @@ export default function Contact() {
                     value={form.email}
                     onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                     placeholder="you@example.com"
-                    className="w-full rounded-xl border border-sky-400/20 bg-slate-950/60 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                    className="w-full rounded-xl border border-sky-400/20 bg-slate-950/60 px-3.5 py-2.5 text-base text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none sm:text-sm"
                   />
                   {errors.email && <p className="mt-1 text-xs text-rose-400">{errors.email}</p>}
                 </div>
@@ -214,7 +214,7 @@ export default function Contact() {
                   value={form.subject}
                   onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))}
                   placeholder="Internship opportunity, project collaboration..."
-                  className="w-full rounded-xl border border-sky-400/20 bg-slate-950/60 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                  className="w-full rounded-xl border border-sky-400/20 bg-slate-950/60 px-3.5 py-2.5 text-base text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none sm:text-sm"
                 />
                 {errors.subject && <p className="mt-1 text-xs text-rose-400">{errors.subject}</p>}
               </div>
@@ -229,7 +229,7 @@ export default function Contact() {
                   value={form.message}
                   onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                   placeholder="Write your message here..."
-                  className="w-full resize-none rounded-xl border border-sky-400/20 bg-slate-950/60 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                  className="w-full resize-none rounded-xl border border-sky-400/20 bg-slate-950/60 px-3.5 py-2.5 text-base text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none sm:text-sm"
                 />
                 {errors.message && <p className="mt-1 text-xs text-rose-400">{errors.message}</p>}
               </div>

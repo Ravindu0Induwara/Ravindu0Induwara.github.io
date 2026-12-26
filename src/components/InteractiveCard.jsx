@@ -13,6 +13,8 @@ export default function InteractiveCard({
   const handleMouseMove = (e) => {
     const el = cardRef.current
     if (!el) return
+    const canHover = window.matchMedia('(hover: hover)').matches
+    if (!canHover) return
     const rect = el.getBoundingClientRect()
     const x = e.clientX - rect.left
     const y = e.clientY - rect.top

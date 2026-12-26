@@ -25,7 +25,7 @@ export default function Education() {
           </h2>
         </motion.div>
 
-        <div className="relative ml-3 border-l border-sky-400/25 pl-7 sm:ml-4 sm:pl-10">
+        <div className="relative ml-2.5 border-l border-sky-400/25 pl-6 sm:ml-4 sm:pl-10">
           {EDUCATION.map((item, idx) => (
             <div
               key={item.id}
@@ -34,7 +34,7 @@ export default function Education() {
               {/* Timeline node */}
               <span
                 aria-hidden="true"
-                className="absolute -left-[37px] top-6 flex h-5 w-5 items-center justify-center rounded-full border border-cyan-400/60 bg-[#050b18] shadow-[0_0_14px_rgba(34,211,238,0.45)] sm:-left-[49px]"
+                className="absolute -left-[35px] top-6 flex h-5 w-5 items-center justify-center rounded-full border border-cyan-400/60 bg-[#050b18] shadow-[0_0_14px_rgba(34,211,238,0.45)] sm:-left-[51px]"
               >
                 <span className="h-2 w-2 rounded-full bg-cyan-300" />
               </span>

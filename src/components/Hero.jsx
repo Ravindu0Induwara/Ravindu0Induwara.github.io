@@ -19,7 +19,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-screen items-center pt-20 pb-14"
+      className="relative flex min-h-screen items-center pt-24 pb-12 sm:pt-20 sm:pb-14"
     >
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
@@ -42,7 +42,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.08 }}
-              className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl"
+              className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl"
             >
               {PROFILE.displayName}
             </motion.h1>
@@ -163,9 +163,9 @@ export default function Hero() {
             <div className="relative">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-4 rounded-[2rem] border border-dashed border-sky-400/20"
+                className="pointer-events-none absolute -inset-3 rounded-[2rem] border border-dashed border-sky-400/20 sm:-inset-4"
               />
-              <div className="portrait-ring relative h-72 w-72 overflow-hidden rounded-[1.75rem] bg-slate-900 sm:h-80 sm:w-80 lg:h-[370px] lg:w-[345px]">
+              <div className="portrait-ring relative h-64 w-64 overflow-hidden rounded-[1.75rem] bg-slate-900 sm:h-80 sm:w-80 lg:h-[370px] lg:w-[345px]">
                 <img
                   src={PROFILE.images.heroPortrait}
                   alt="Ravindu Induwara — Network Technology Undergraduate"
